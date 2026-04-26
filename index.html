@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Exam — English B1 (Interactive)</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Helvetica', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #e8ecf1;
+  padding: 20px 10px 60px;
+}
+
+.sheet {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px 35px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  border-radius: 4px;
+}
+
+/* Header */
+.exam-header {
+  border: 2px solid #000;
+  padding: 14px 18px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.exam-header .title-block { flex: 1; min-width: 280px; }
+
+.exam-header h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.exam-header .subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 4px;
+  color: #444;
+}
+
+.exam-header .info-block { font-size: 13px; }
+.exam-header .info-block label { display: block; margin-bottom: 8px; }
+.exam-header .info-block input[type="text"] {
+  border: none;
+  border-bottom: 1px solid #888;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 13px;
+  width: 180px;
+  outline: none;
+}
+.exam-header .info-block input[type="text"]:focus {
+  border-bottom-color: #1565c0;
+}
+
+.score-box {
+  border: 2px solid #000;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+/* Section heading */
+section.section { margin-top: 25px; margin-bottom: 18px; }
+
+.section-title {
+  background: #1a1a2e;
+  color: white;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  border-radius: 3px;
+}
+
+/* Exercise */
+.ex {
+  margin-bottom: 24px;
+  padding: 4px 0;
+}
+
+.ex-header {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ex-num-title {
+  font-weight: 700;
+  font-size: 15px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.ex-num-title .num { font-weight: 800; }
+
+.ex-points {
+  background: #ffd700;
+  padding: 2px 8px;
+  border: 1px solid #c87900;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5d2e00;
+  white-space: nowrap;
+}
+
+.ex-instructions {
+  font-style: italic;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Question lists */
+.q-list {
+  list-style: none;
+  counter-reset: qcount;
+  margin-left: 4px;
+}
+
+.q-list > li {
+  counter-increment: qcount;
+  margin-bottom: 10px;
+  padding-left: 28px;
+  position: relative;
+  line-height: 1.7;
+}
+
+.q-list > li::before {
+  content: counter(qcount) ".";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: #1565c0;
+}
+
+/* Inputs */
+input.fill {
+  border: none;
+  border-bottom: 1.5px solid #1a1a1a;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 1px 4px;
+  outline: none;
+  width: 110px;
+  text-align: center;
+  font-weight: 600;
+  color: #0d47a1;
+  vertical-align: baseline;
+  margin: 0 2px;
+}
+
+input.fill:focus {
+  border-bottom-color: #1565c0;
+  background: #f0f7ff;
+}
+
+input.fill.wide { width: 160px; }
+input.fill.short { width: 70px; }
+input.fill.tiny { width: 45px; }
+
+input.fill.correct-answer {
+  border-bottom-color: #2e7d32;
+  background: #e8f5e9 !important;
+  color: #1b5e20;
+}
+
+input.fill.wrong-answer {
+  border-bottom-color: #c62828;
+  background: #ffebee !important;
+  color: #b71c1c;
+  text-decoration: line-through;
+}
+
+/* Multiple choice */
+.mc-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  margin-top: 8px;
+  margin-left: 0;
+  font-size: 14px;
+}
+
+.mc-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+
+.mc-options label:hover { background: #f0f7ff; }
+
+.mc-options input[type="radio"] {
+  cursor: pointer;
+  accent-color: #1565c0;
+}
+
+.mc-options label.is-correct {
+  background: #e8f5e9;
+  border: 1px solid #4caf50;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.mc-options label.is-wrong {
+  background: #ffebee;
+  border: 1px solid #ef5350;
+  border-radius: 4px;
+  text-decoration: line-through;
+}
+
+/* Word bank */
+.word-bank-title {
+  font-size: 11px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #666;
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+
+.word-bank {
+  background: #f8f9fa;
+  border: 1.5px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  justify-content: center;
+}
+
+.word-bank .word {
+  font-weight: 600;
+  background: white;
+  padding: 2px 8px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+/* Tables */
+table.exam-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+
+table.exam-table th, table.exam-table td {
+  border: 1px solid #555;
+  padding: 6px 8px;
+  text-align: center;
+  vertical-align: middle;
+  height: 36px;
+}
+
+table.exam-table th {
+  background: #e8eaf0;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+table.exam-table .preset { background: #f5f5f5; color: #666; font-style: italic; }
+
+table.exam-table input.fill { width: 100%; min-width: 0; padding: 2px; }
+
+/* Match exercise */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.match-col h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.match-col ol, .match-col ul { margin-left: 18px; }
+.match-col li { margin-bottom: 5px; padding-left: 4px; }
+
+@media (max-width: 600px) {
+  .match-grid { grid-template-columns: 1fr; }
+  .mc-options { grid-template-columns: 1fr; }
+}
+
+/* Writing */
+.writing-situation {
+  background: #fff8e1;
+  border-left: 4px solid #ffa726;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 13.5px;
+  border-radius: 0 4px 4px 0;
+}
+
+.writing-situation strong { color: #e65100; }
+
+textarea.writing-area {
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid #888;
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 12px;
+  outline: none;
+  line-height: 1.6;
+}
+
+textarea.writing-area:focus { border-color: #1565c0; }
+
+/* Inline classifying */
+.classify-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px 16px;
+  margin: 8px 0;
+}
+
+.classify-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.classify-list select {
+  flex: 1;
+  padding: 4px 6px;
+  border: 1px solid #888;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  background: white;
+}
+
+.classify-list select:focus { border-color: #1565c0; }
+
+.classify-list .item-label {
+  font-weight: 600;
+  min-width: 90px;
+}
+
+.classify-list select.correct-answer { background: #e8f5e9; border-color: #2e7d32; }
+.classify-list select.wrong-answer { background: #ffebee; border-color: #c62828; }
+
+/* Submit button */
+.submit-area {
+  margin-top: 30px;
+  padding: 20px;
+  text-align: center;
+  border-top: 2px dashed #aaa;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: white;
+  border: none;
+  padding: 14px 38px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(21, 101, 192, 0.3);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(21, 101, 192, 0.5); }
+.submit-btn:active { transform: translateY(0); }
+
+.submit-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* RESULTS */
+.results {
+  display: none;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results.show { display: block; }
+
+.score-display {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d3561 100%);
+  color: white;
+  padding: 30px 24px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.score-display .big-score {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, #ffd700, #ffa726);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.score-display .big-score-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #aab;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.score-display .verdict {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.score-display .sub {
+  font-size: 13px;
+  color: #bbc;
+}
+
+/* Section breakdown */
+.breakdown {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+
+.breakdown h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.section-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 80px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.section-row .label { font-weight: 700; }
+.section-row .bar-track {
+  height: 10px;
+  background: #eee;
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.section-row .bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.8s ease-out;
+}
+
+.section-row .bar-fill.high { background: linear-gradient(90deg, #43a047, #66bb6a); }
+.section-row .bar-fill.med { background: linear-gradient(90deg, #fb8c00, #ffa726); }
+.section-row .bar-fill.low { background: linear-gradient(90deg, #e53935, #ef5350); }
+
+.section-row .pct {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Weak point card */
+.weak-card {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border: 2px solid #fb8c00;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+
+.weak-card .ico { font-size: 22px; }
+.weak-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #e65100;
+  margin-bottom: 6px;
+}
+
+.weak-card .topic {
+  font-size: 17px;
+  font-weight: 800;
+  color: #4e2600;
+  margin-bottom: 5px;
+}
+
+.weak-card .recommendation { font-size: 13px; color: #5d2e00; line-height: 1.5; }
+
+.strong-card {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border: 2px solid #43a047;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+.strong-card h3 {
+  font-size: 13px;
+  color: #1b5e20;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.strong-card .topic { font-size: 16px; font-weight: 800; color: #1b5e20; }
+
+/* Detailed corrections */
+.corrections h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #555;
+  margin: 22px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #ddd;
+}
+
+.correction-item {
+  font-size: 13.5px;
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.correction-item.ok { background: #f1f8f4; }
+.correction-item.fail { background: #ffebee; }
+
+.correction-item .ic { flex-shrink: 0; font-weight: 800; }
+.correction-item.ok .ic { color: #2e7d32; }
+.correction-item.fail .ic { color: #c62828; }
+
+.correction-item .body { flex: 1; }
+.correction-item .your { color: #555; font-style: italic; }
+.correction-item .their { color: #2e7d32; font-weight: 700; }
+.correction-item .explain {
+  display: block;
+  font-size: 11.5px;
+  color: #666;
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.correction-block { margin-bottom: 18px; }
+.correction-block .ex-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1565c0;
+  margin-bottom: 6px;
+}
+
+/* Writing model */
+.writing-model {
+  background: #f3f9ff;
+  border: 1px solid #1976d2;
+  padding: 12px 16px;
+  margin: 8px 0;
+  font-size: 13px;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.writing-model h5 { font-size: 13px; color: #0d47a1; margin-bottom: 6px; }
+.writing-model ul { margin-left: 18px; margin-top: 4px; }
+.writing-model li { margin-bottom: 4px; }
+
+.writing-self-rate {
+  background: white;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+/* Action buttons */
+.results-actions {
+  margin-top: 28px;
+  text-align: center;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 11px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: white;
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-secondary {
+  background: #eee;
+  color: #333;
+  border: 1px solid #aaa;
+}
+.btn-secondary:hover { background: #ddd; }
+
+/* Print friendly */
+@media print {
+  body { background: white; padding: 0; }
+  .sheet { box-shadow: none; padding: 15mm; }
+  .submit-area, .results-actions { display: none; }
+}
+
+/* Hint */
+.hint { font-size: 11px; color: #888; font-style: italic; margin-left: 6px; }
+
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="exam-header">
+  <div class="title-block">
+    <h1>Practice Exam — English B1</h1>
+    <div class="subtitle">Tenses · Grammar · Vocabulary</div>
+  </div>
+  <div class="info-block">
+    <label>NAME: <input type="text" id="nameField" placeholder="Tu nombre"></label>
+    <label>DATE: <input type="text" id="dateField" placeholder="DD/MM/YYYY"></label>
+    <div class="score-box" id="scoreBox">SCORE: ___ / 100</div>
+  </div>
+</header>
+
+<form id="examForm" onsubmit="return false;">
+
+<!-- ============================================== SECTION A -->
+<section class="section" data-section="A" data-section-name="Tiempos verbales">
+  <div class="section-title">SECTION A — Verb Tenses</div>
+
+  <!-- Ex 1 Past Simple -->
+  <div class="ex" data-ex="1" data-ex-name="Past Simple">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">1.</span> Complete the sentences using the PAST SIMPLE</div>
+      <span class="ex-points">0.5 each · 5p</span>
+    </div>
+    <span class="ex-instructions">Affirmative, negative or question form. Use the verb in brackets.</span>
+    <ol class="q-list">
+      <li>Last summer, we <input class="fill" data-ans="visited" data-pts="0.5" data-explain="visit (regular) → visited"> (visit) Italy for two weeks.</li>
+      <li><input class="fill short" data-ans="did" data-pts="0.25" data-explain="Auxiliar 'did' para preguntas en pasado"> you <input class="fill short" data-ans="see" data-pts="0.25" data-explain="Tras 'did', verbo en infinitivo"> (see) the new film at the cinema yesterday?</li>
+      <li>She <input class="fill" data-ans="didn't understand|did not understand" data-pts="0.5" data-explain="didn't + infinitivo"> (not / understand) the question.</li>
+      <li>The kids <input class="fill" data-ans="ran" data-pts="0.5" data-explain="run-ran-run (irregular)"> (run) in the park until it started to rain.</li>
+      <li>I <input class="fill" data-ans="wrote" data-pts="0.5" data-explain="write-wrote-written (irregular)"> (write) a letter to my grandmother last night.</li>
+      <li>Why <input class="fill short" data-ans="did" data-pts="0.25"> he <input class="fill short" data-ans="leave" data-pts="0.25" data-explain="Tras 'did', infinitivo"> (leave) the meeting early?</li>
+      <li>They <input class="fill" data-ans="didn't buy|did not buy" data-pts="0.5" data-explain="didn't + infinitivo (buy)"> (not / buy) anything at the souvenir shop.</li>
+      <li>We <input class="fill" data-ans="had" data-pts="0.5" data-explain="have-had-had (irregular)"> (have) a great time at the beach in 2022.</li>
+      <li><input class="fill short" data-ans="did" data-pts="0.25"> your team <input class="fill short" data-ans="win" data-pts="0.25" data-explain="Tras 'did', infinitivo"> (win) the match last weekend?</li>
+      <li>The teacher <input class="fill" data-ans="gave" data-pts="0.5" data-explain="give-gave-given (irregular)"> (give) us extra homework yesterday.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 2 Just Already Yet -->
+  <div class="ex" data-ex="2" data-ex-name="Just / Already / Yet">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">2.</span> Complete with JUST, ALREADY or YET</div>
+      <span class="ex-points">0.5 each · 5p</span>
+    </div>
+    <span class="ex-instructions">Choose the correct adverb according to the meaning and type of sentence.</span>
+    <ol class="q-list">
+      <li>I've <input class="fill short" data-ans="just|already" data-pts="0.5" data-explain="afirmativa: just (acabo de) o already (ya)"> finished my homework. You can check it now.</li>
+      <li>Has she arrived <input class="fill short" data-ans="yet" data-pts="0.5" data-explain="pregunta → yet al final">? I'm getting worried.</li>
+      <li>Don't worry, I haven't called him <input class="fill short" data-ans="yet" data-pts="0.5" data-explain="negativa → yet al final">.</li>
+      <li>We've <input class="fill short" data-ans="already" data-pts="0.5" data-explain="afirmativa, antes de lo esperado"> booked the tickets, so it's too late to change our minds.</li>
+      <li>Look, the bus has <input class="fill short" data-ans="just" data-pts="0.5" data-explain="acaba de irse hace un instante"> left! It's gone!</li>
+      <li>Have you tried this restaurant <input class="fill short" data-ans="yet" data-pts="0.5" data-explain="pregunta">?</li>
+      <li>They've <input class="fill short" data-ans="already" data-pts="0.5" data-explain="énfasis: 'ya' me lo han dicho"> told me three times. I know!</li>
+      <li>The film has <input class="fill short" data-ans="already|just" data-pts="0.5"> started. We're late!</li>
+      <li>I haven't seen that series <input class="fill short" data-ans="yet" data-pts="0.5" data-explain="negativa">, no spoilers please!</li>
+      <li>She's <input class="fill short" data-ans="just" data-pts="0.5" data-explain="acaba de llegar"> arrived — she's still in the car.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 3 PP Continuous -->
+  <div class="ex" data-ex="3" data-ex-name="Present Perfect Continuous">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">3.</span> Complete with PRESENT PERFECT CONTINUOUS</div>
+      <span class="ex-points">0.5 each · 5p</span>
+    </div>
+    <span class="ex-instructions">Use the verbs in the word bank. Each verb is used once.</span>
+    <div class="word-bank-title">Word bank</div>
+    <div class="word-bank">
+      <span class="word">cry</span>
+      <span class="word">study</span>
+      <span class="word">work</span>
+      <span class="word">run</span>
+      <span class="word">paint</span>
+      <span class="word">watch</span>
+      <span class="word">play</span>
+      <span class="word">write</span>
+      <span class="word">listen</span>
+      <span class="word">wait</span>
+    </div>
+    <ol class="q-list">
+      <li>Her eyes are red because she <input class="fill wide" data-ans="has been crying" data-pts="0.5" data-explain="have/has + been + V-ing">.</li>
+      <li>They look exhausted because they <input class="fill wide" data-ans="have been working" data-pts="0.5"> all day.</li>
+      <li>Tom is sweaty because he <input class="fill wide" data-ans="has been running" data-pts="0.5"> in the park.</li>
+      <li>She <input class="fill wide" data-ans="has been waiting" data-pts="0.5"> for the bus for over an hour!</li>
+      <li>My ears hurt because I <input class="fill wide" data-ans="have been listening" data-pts="0.5"> to loud music.</li>
+      <li>She <input class="fill wide" data-ans="has been writing" data-pts="0.5"> her novel for six months and is almost done.</li>
+      <li>The walls smell because we <input class="fill wide" data-ans="have been painting" data-pts="0.5"> them.</li>
+      <li>He <input class="fill wide" data-ans="has been studying" data-pts="0.5"> for the exam since 8 a.m.</li>
+      <li>The kids look tired because they <input class="fill wide" data-ans="have been playing" data-pts="0.5"> video games for hours.</li>
+      <li>I'm exhausted — I <input class="fill wide" data-ans="have been watching" data-pts="0.5"> a Netflix series all night.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 4 PS vs PP -->
+  <div class="ex" data-ex="4" data-ex-name="Past Simple vs Present Perfect">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">4.</span> PAST SIMPLE vs PRESENT PERFECT</div>
+      <span class="ex-points">0.5 each · 4p</span>
+    </div>
+    <span class="ex-instructions">Use the correct tense.</span>
+    <ol class="q-list">
+      <li>I <input class="fill" data-ans="have lived|'ve lived" data-pts="0.5" data-explain="sigue viviendo allí → Present Perfect"> (live) in Madrid for ten years (and I still live there).</li>
+      <li>I <input class="fill" data-ans="lived" data-pts="0.5" data-explain="periodo cerrado del pasado → Past Simple"> (live) in Madrid for ten years before moving to Barcelona.</li>
+      <li>She <input class="fill" data-ans="has visited|'s visited" data-pts="0.5" data-explain="experiencia de vida sin fecha → PP"> (visit) Paris three times in her life.</li>
+      <li>She <input class="fill" data-ans="visited" data-pts="0.5" data-explain="'in 2019' = momento concreto → PS"> (visit) Paris in 2019 with her family.</li>
+      <li><input class="fill short" data-ans="have" data-pts="0.25"> you ever <input class="fill short" data-ans="tried" data-pts="0.25" data-explain="'ever' → Present Perfect"> (try) sushi?</li>
+      <li>I <input class="fill" data-ans="haven't seen|have not seen" data-pts="0.5" data-explain="'since' → PP"> (not see) him since last Christmas.</li>
+      <li>We <input class="fill" data-ans="met" data-pts="0.5" data-explain="'in 2018' = fecha concreta → PS"> (meet) at university in 2018.</li>
+      <li>The film <input class="fill wide" data-ans="has just started|'s just started" data-pts="0.5" data-explain="'just' → Present Perfect"> (just / start). Quick!</li>
+    </ol>
+  </div>
+
+  <!-- Ex 5 Irregular Verbs Table -->
+  <div class="ex" data-ex="5" data-ex-name="Verbos irregulares">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">5.</span> Irregular Verbs — complete the table</div>
+      <span class="ex-points">~0.18 each · 5p</span>
+    </div>
+    <span class="ex-instructions">Fill in the missing forms.</span>
+    <table class="exam-table">
+      <thead>
+        <tr><th>Infinitive</th><th>Past Simple</th><th>Past Participle</th><th>Spanish</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="preset">go</td><td><input class="fill" data-ans="went" data-pts="0.18"></td><td><input class="fill" data-ans="gone" data-pts="0.18"></td><td class="preset">ir</td></tr>
+        <tr><td><input class="fill" data-ans="eat" data-pts="0.18"></td><td class="preset">ate</td><td><input class="fill" data-ans="eaten" data-pts="0.18"></td><td class="preset">comer</td></tr>
+        <tr><td class="preset">see</td><td><input class="fill" data-ans="saw" data-pts="0.18"></td><td class="preset">seen</td><td class="preset">ver</td></tr>
+        <tr><td><input class="fill" data-ans="take" data-pts="0.18"></td><td class="preset">took</td><td><input class="fill" data-ans="taken" data-pts="0.18"></td><td class="preset">coger</td></tr>
+        <tr><td class="preset">write</td><td><input class="fill" data-ans="wrote" data-pts="0.18"></td><td><input class="fill" data-ans="written" data-pts="0.18"></td><td class="preset">escribir</td></tr>
+        <tr><td class="preset">break</td><td><input class="fill" data-ans="broke" data-pts="0.18"></td><td><input class="fill" data-ans="broken" data-pts="0.18"></td><td class="preset">romper</td></tr>
+        <tr><td><input class="fill" data-ans="drink" data-pts="0.18"></td><td class="preset">drank</td><td class="preset">drunk</td><td class="preset">beber</td></tr>
+        <tr><td class="preset">forget</td><td><input class="fill" data-ans="forgot" data-pts="0.18"></td><td><input class="fill" data-ans="forgotten|forgot" data-pts="0.18"></td><td class="preset">olvidar</td></tr>
+        <tr><td><input class="fill" data-ans="give" data-pts="0.18"></td><td><input class="fill" data-ans="gave" data-pts="0.18"></td><td class="preset">given</td><td class="preset">dar</td></tr>
+        <tr><td class="preset">swim</td><td><input class="fill" data-ans="swam" data-pts="0.18"></td><td><input class="fill" data-ans="swum" data-pts="0.18"></td><td class="preset">nadar</td></tr>
+        <tr><td><input class="fill" data-ans="buy" data-pts="0.18"></td><td class="preset">bought</td><td><input class="fill" data-ans="bought" data-pts="0.18"></td><td class="preset">comprar</td></tr>
+        <tr><td class="preset">know</td><td><input class="fill" data-ans="knew" data-pts="0.18"></td><td><input class="fill" data-ans="known" data-pts="0.18"></td><td class="preset">saber</td></tr>
+        <tr><td><input class="fill" data-ans="think" data-pts="0.18"></td><td class="preset">thought</td><td><input class="fill" data-ans="thought" data-pts="0.18"></td><td class="preset">pensar</td></tr>
+        <tr><td class="preset">fall</td><td><input class="fill" data-ans="fell" data-pts="0.18"></td><td><input class="fill" data-ans="fallen" data-pts="0.18"></td><td class="preset">caer</td></tr>
+        <tr><td class="preset">choose</td><td><input class="fill" data-ans="chose" data-pts="0.18"></td><td><input class="fill" data-ans="chosen" data-pts="0.18"></td><td class="preset">elegir</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================== SECTION B -->
+<section class="section" data-section="B" data-section-name="Gramática">
+  <div class="section-title">SECTION B — Grammar</div>
+
+  <!-- Ex 6 For/Since -->
+  <div class="ex" data-ex="6" data-ex-name="For / Since">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">6.</span> Complete with FOR or SINCE</div>
+      <span class="ex-points">0.25 each · 2.5p</span>
+    </div>
+    <ol class="q-list">
+      <li>We've been waiting <input class="fill short" data-ans="for" data-pts="0.25" data-explain="for + duración (3 hours)"> 3 hours.</li>
+      <li>I haven't seen her <input class="fill short" data-ans="since" data-pts="0.25" data-explain="since + punto en el tiempo (Christmas)"> Christmas.</li>
+      <li>She's lived in Paris <input class="fill short" data-ans="since" data-pts="0.25"> 2019.</li>
+      <li>They've known each other <input class="fill short" data-ans="since" data-pts="0.25" data-explain="since + cláusula con momento del pasado"> they were children.</li>
+      <li>It's been raining <input class="fill short" data-ans="since" data-pts="0.25"> early this morning.</li>
+      <li>He's worked there <input class="fill short" data-ans="for" data-pts="0.25"> five years.</li>
+      <li>I haven't eaten <input class="fill short" data-ans="since" data-pts="0.25"> breakfast.</li>
+      <li>We've been friends <input class="fill short" data-ans="for" data-pts="0.25" data-explain="'for ages' = expresión idiomática"> ages.</li>
+      <li>The shop has been closed <input class="fill short" data-ans="since" data-pts="0.25"> Monday.</li>
+      <li>They've been studying English <input class="fill short" data-ans="for" data-pts="0.25"> over a decade.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 7 Articles -->
+  <div class="ex" data-ex="7" data-ex-name="Articles">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">7.</span> Complete with A, AN, THE or — (no article)</div>
+      <span class="ex-points">0.25 each · 3.5p</span>
+    </div>
+    <span class="ex-instructions">Para "no article" escribe — o déjalo en blanco.</span>
+    <ol class="q-list">
+      <li>I have <input class="fill tiny" data-ans="an" data-pts="0.25" data-explain="'an' antes de vocal"> uncle who lives in <input class="fill tiny" data-ans="the" data-pts="0.25" data-explain="USA siempre con 'the'"> USA.</li>
+      <li><input class="fill tiny" data-ans="the" data-pts="0.25"> Sun rises in <input class="fill tiny" data-ans="the" data-pts="0.25" data-explain="puntos cardinales con 'the'"> east.</li>
+      <li>She plays <input class="fill tiny" data-ans="the" data-pts="0.25" data-explain="instrumentos siempre con 'the'"> piano very well.</li>
+      <li>We had <input class="fill tiny" data-ans="—|" data-pts="0.25" data-explain="comidas sin artículo"> dinner at 8 p.m.</li>
+      <li>My sister is <input class="fill tiny" data-ans="an" data-pts="0.25" data-explain="profesión con vocal"> engineer.</li>
+      <li><input class="fill tiny" data-ans="—|" data-pts="0.25" data-explain="incontable abstracto general"> Life is full of surprises.</li>
+      <li><input class="fill tiny" data-ans="—|" data-pts="0.25" data-explain="montañas individuales sin 'the'"> Mount Everest is <input class="fill tiny" data-ans="the" data-pts="0.25" data-explain="superlativos con 'the'"> highest mountain in <input class="fill tiny" data-ans="the" data-pts="0.25" data-explain="'the world' siempre"> world.</li>
+      <li>I love <input class="fill tiny" data-ans="—|" data-pts="0.25"> Italian food.</li>
+      <li>He wants to study <input class="fill tiny" data-ans="—|" data-pts="0.25" data-explain="asignaturas sin artículo"> medicine at <input class="fill tiny" data-ans="—|" data-pts="0.25" data-explain="'go to university' sin artículo"> university.</li>
+      <li><input class="fill tiny" data-ans="—|" data-pts="0.25"> Honesty is <input class="fill tiny" data-ans="the" data-pts="0.25"> best policy.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 8 Comparatives -->
+  <div class="ex" data-ex="8" data-ex-name="Comparatives & Superlatives">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">8.</span> Comparatives & Superlatives</div>
+      <span class="ex-points">0.5 each · 5p</span>
+    </div>
+    <span class="ex-instructions">Complete with the correct comparative or superlative form.</span>
+    <ol class="q-list">
+      <li>This book is <input class="fill" data-ans="more interesting" data-pts="0.5" data-explain="adj. largo → more + adj"> than the last one. (interesting)</li>
+      <li>She is <input class="fill" data-ans="the tallest" data-pts="0.5" data-explain="superlativo corto: the + adj + -est"> student in the class. (tall)</li>
+      <li>My new car is <input class="fill" data-ans="better" data-pts="0.5" data-explain="good-better-best (irregular)"> than my old one. (good)</li>
+      <li>Today is <input class="fill" data-ans="the hottest" data-pts="0.5" data-explain="CVC → doblamos consonante"> day of the year! (hot)</li>
+      <li>He is <input class="fill" data-ans="more intelligent" data-pts="0.5"> than his brother. (intelligent)</li>
+      <li>This is <input class="fill" data-ans="the worst" data-pts="0.5" data-explain="bad-worse-worst (irregular)"> film I've ever seen. (bad)</li>
+      <li>She runs <input class="fill" data-ans="faster" data-pts="0.5"> than me. (fast)</li>
+      <li>Mount Everest is <input class="fill" data-ans="the highest" data-pts="0.5"> mountain in the world. (high)</li>
+      <li>I'm not as <input class="fill" data-ans="strong" data-pts="0.5" data-explain="'as ... as' = igualdad, no se cambia el adj."> as my dad. (strong)</li>
+      <li>This restaurant is <input class="fill" data-ans="more expensive" data-pts="0.5"> than that one. (expensive)</li>
+    </ol>
+  </div>
+
+  <!-- Ex 9 Indefinite pronouns -->
+  <div class="ex" data-ex="9" data-ex-name="Indefinite pronouns">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">9.</span> Indefinite pronouns</div>
+      <span class="ex-points">0.5 each · 5p</span>
+    </div>
+    <span class="ex-instructions">Use someone/anyone/nobody/everyone, something/anything/nothing/everything, somewhere/anywhere/nowhere/everywhere.</span>
+    <ol class="q-list">
+      <li>There's <input class="fill" data-ans="someone|somebody" data-pts="0.5" data-explain="afirmativa"> at the door. Can you check?</li>
+      <li>I don't have <input class="fill" data-ans="anything" data-pts="0.5" data-explain="negativa"> to wear tonight.</li>
+      <li><input class="fill" data-ans="Everyone|Everybody|Everything" data-pts="0.5" data-explain="'todos/todo' (afirmativa)"> is ready for the party!</li>
+      <li>Did you go <input class="fill" data-ans="anywhere|somewhere" data-pts="0.5"> interesting last weekend?</li>
+      <li><input class="fill" data-ans="Nobody|No one" data-pts="0.5" data-explain="significado negativo + verbo afirm."> knows the answer. The class is silent.</li>
+      <li>I want to live <input class="fill" data-ans="somewhere" data-pts="0.5" data-explain="afirmativa"> warm and sunny.</li>
+      <li>She has <input class="fill" data-ans="nothing" data-pts="0.5" data-explain="'has nothing to say' = no tiene nada que decir"> to say. She's not speaking to me.</li>
+      <li>Have you seen my keys <input class="fill" data-ans="anywhere" data-pts="0.5" data-explain="pregunta">?</li>
+      <li><input class="fill" data-ans="Something" data-pts="0.5" data-explain="'algo va mal' (afirmativa)"> is wrong. The car won't start.</li>
+      <li>I went to the cinema, but <input class="fill" data-ans="nobody|no one" data-pts="0.5"> I knew was there.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 10 All/Some/None/Any -->
+  <div class="ex" data-ex="10" data-ex-name="All / Some / None / Any of them">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">10.</span> All / Some / None / Any of them</div>
+      <span class="ex-points">0.5 each · 3p</span>
+    </div>
+    <ol class="q-list">
+      <li>I tried the cookies, but <input class="fill short" data-ans="none" data-pts="0.5" data-explain="ninguno (negativo)"> of them were good. They were all stale!</li>
+      <li><input class="fill short" data-ans="All" data-pts="0.5"> of my friends came to the party. It was packed!</li>
+      <li>Do you know <input class="fill short" data-ans="any" data-pts="0.5" data-explain="pregunta"> of these singers? They're new.</li>
+      <li>I have many hobbies, and <input class="fill short" data-ans="some" data-pts="0.5" data-explain="parte del grupo (afirmativa)"> of them I love a lot.</li>
+      <li>I asked the kids if they wanted ice cream. <input class="fill short" data-ans="None" data-pts="0.5"> of them said no!</li>
+      <li>Have you got <input class="fill short" data-ans="any" data-pts="0.5"> of these books at home?</li>
+    </ol>
+  </div>
+
+  <!-- Ex 11 Modals advice -->
+  <div class="ex" data-ex="11" data-ex-name="Should / Ought to / Had better">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">11.</span> Modals: Should / Ought to / Had better</div>
+      <span class="ex-points">0.5 each · 4p</span>
+    </div>
+    <span class="ex-instructions">Choose the most appropriate modal for each situation.</span>
+    <ol class="q-list">
+      <li>You're tired. You <input class="fill" data-ans="should" data-pts="0.5" data-explain="consejo normal"> go to bed early. <span class="hint">(soft advice)</span></li>
+      <li>Hurry! The train leaves in 5 minutes. We <input class="fill wide" data-ans="had better|'d better" data-pts="0.5" data-explain="urgencia + advertencia"> run! <span class="hint">(strong + warning)</span></li>
+      <li>You <input class="fill" data-ans="shouldn't|should not" data-pts="0.5" data-explain="consejo negativo normal"> smoke. It's bad for your health. <span class="hint">(negative advice)</span></li>
+      <li>You <input class="fill wide" data-ans="had better not|'d better not" data-pts="0.5" data-explain="⚠️ NO 'had not better'"> play with your phone in class. The teacher is watching! <span class="hint">(strong neg + warning)</span></li>
+      <li>We <input class="fill" data-ans="ought to|should" data-pts="0.5" data-explain="tono moral/formal"> recycle more to save the planet. <span class="hint">(formal/moral)</span></li>
+      <li>You're going to be late! You <input class="fill wide" data-ans="had better|'d better" data-pts="0.5" data-explain="advertencia clara"> leave now or you'll miss everything!</li>
+      <li>If you have a headache, you <input class="fill" data-ans="should|ought to" data-pts="0.5"> drink water and rest.</li>
+      <li>He <input class="fill wide" data-ans="had better|'d better" data-pts="0.5" data-explain="'or she'll be furious' indica advertencia"> tell his mum the truth, or she'll find out and be furious.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================== SECTION C -->
+<section class="section" data-section="C" data-section-name="Vocabulario">
+  <div class="section-title">SECTION C — Vocabulary</div>
+
+  <!-- Ex 12 School subjects match -->
+  <div class="ex" data-ex="12" data-ex-name="School subjects">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">12.</span> School subjects — Match</div>
+      <span class="ex-points">0.5 each · 3.5p</span>
+    </div>
+    <span class="ex-instructions">Match each subject with its description (write the letter a-g).</span>
+    <div class="match-grid">
+      <div class="match-col">
+        <h4>Subjects</h4>
+        <ol>
+          <li>Maths → <input class="fill tiny" data-ans="b" data-pts="0.5" data-explain="Maths = numbers, equations, geometry"></li>
+          <li>Biology → <input class="fill tiny" data-ans="a" data-pts="0.5" data-explain="Biology = plants, animals, body"></li>
+          <li>PE → <input class="fill tiny" data-ans="c" data-pts="0.5" data-explain="PE = Physical Education"></li>
+          <li>ICT → <input class="fill tiny" data-ans="d" data-pts="0.5" data-explain="ICT = computers"></li>
+          <li>Geography → <input class="fill tiny" data-ans="g" data-pts="0.5"></li>
+          <li>Drama → <input class="fill tiny" data-ans="e" data-pts="0.5"></li>
+          <li>RE → <input class="fill tiny" data-ans="f" data-pts="0.5" data-explain="RE = Religious Education"></li>
+        </ol>
+      </div>
+      <div class="match-col">
+        <h4>Descriptions</h4>
+        <ul style="list-style: lower-alpha;">
+          <li>The study of plants, animals and the human body</li>
+          <li>Numbers, equations and geometry</li>
+          <li>Physical exercise and sports</li>
+          <li>Computers and information technology</li>
+          <li>Theatre, acting and stage performance</li>
+          <li>Religious traditions, ethics and beliefs</li>
+          <li>Countries, mountains and the Earth's features</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ex 13 Thinking verbs -->
+  <div class="ex" data-ex="13" data-ex-name="Thinking verbs">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">13.</span> Thinking verbs</div>
+      <span class="ex-points">0.5 each · 4p</span>
+    </div>
+    <span class="ex-instructions">Complete with the most appropriate verb. Each verb used once.</span>
+    <div class="word-bank-title">Verb bank</div>
+    <div class="word-bank">
+      <span class="word">think</span>
+      <span class="word">believe</span>
+      <span class="word">suppose</span>
+      <span class="word">wonder</span>
+      <span class="word">doubt</span>
+      <span class="word">realize</span>
+      <span class="word">assume</span>
+      <span class="word">consider</span>
+    </div>
+    <ol class="q-list">
+      <li>I <input class="fill" data-ans="believe|think" data-pts="0.5"> that he'll come. He always does.</li>
+      <li>I <input class="fill" data-ans="wonder" data-pts="0.5" data-explain="preguntarse a uno mismo"> if she's still angry with me.</li>
+      <li>Don't just <input class="fill" data-ans="assume" data-pts="0.5" data-explain="dar por hecho sin comprobar"> things — check the facts first!</li>
+      <li>She <input class="fill" data-ans="believed|thought" data-pts="0.5"> that he was telling the truth, but he was lying.</li>
+      <li>I <input class="fill" data-ans="suppose" data-pts="0.5" data-explain="suponer (con cierta duda)"> he'll be there, but I'm not 100% sure.</li>
+      <li>Suddenly, I <input class="fill" data-ans="realized|realised" data-pts="0.5" data-explain="darse cuenta de pronto"> I had left my keys at home.</li>
+      <li>He <input class="fill" data-ans="believes" data-pts="0.5" data-explain="cree firmemente"> that aliens exist, but I don't.</li>
+      <li>We need to <input class="fill" data-ans="consider" data-pts="0.5" data-explain="sopesar opciones"> all the options before deciding.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 14 Collocations -->
+  <div class="ex" data-ex="14" data-ex-name="Collocations make/do/have/take/get">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">14.</span> Collocations — make / do / have / take / get</div>
+      <span class="ex-points">0.5 each · 5p</span>
+    </div>
+    <span class="ex-instructions">Complete with the correct verb in the correct form.</span>
+    <ol class="q-list">
+      <li>Don't <input class="fill short" data-ans="make" data-pts="0.5" data-explain="make noise"> noise! The baby is sleeping.</li>
+      <li>I need to <input class="fill short" data-ans="do" data-pts="0.5" data-explain="do (the/my) homework"> my homework before dinner.</li>
+      <li>Let me <input class="fill short" data-ans="take" data-pts="0.5" data-explain="take a photo (NO 'make')"> a photo of you with this view!</li>
+      <li>We always <input class="fill short" data-ans="have" data-pts="0.5" data-explain="have breakfast"> breakfast at 8 a.m. on weekdays.</li>
+      <li>He needs to <input class="fill short" data-ans="make" data-pts="0.5" data-explain="make a decision (NO 'take')"> a decision soon.</li>
+      <li>They <input class="fill short" data-ans="do" data-pts="0.5" data-explain="do exercise"> exercise three times a week.</li>
+      <li>Can I <input class="fill short" data-ans="have|take" data-pts="0.5" data-explain="have/take a look (ambas)"> a look at your notes?</li>
+      <li>She <input class="fill short" data-ans="got" data-pts="0.5" data-explain="get married → past: got"> married last summer.</li>
+      <li>I <input class="fill short" data-ans="made" data-pts="0.5" data-explain="make a mistake → past: made"> a lot of mistakes in the test.</li>
+      <li>Children should <input class="fill short" data-ans="take" data-pts="0.5" data-explain="take part in"> part in family decisions sometimes.</li>
+    </ol>
+  </div>
+
+  <!-- Ex 15 Phrasal verbs -->
+  <div class="ex" data-ex="15" data-ex-name="Phrasal verbs with OUT">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">15.</span> Phrasal verbs with OUT — Choose the correct option</div>
+      <span class="ex-points">0.5 each · 6p</span>
+    </div>
+    <ol class="q-list">
+      <li>Please ___ this form before the deadline.
+        <div class="mc-options" data-correct="a" data-pts="0.5" data-explain="fill out = rellenar">
+          <label><input type="radio" name="q15.1" value="a"> a) fill out</label>
+          <label><input type="radio" name="q15.1" value="b"> b) find out</label>
+          <label><input type="radio" name="q15.1" value="c"> c) work out</label>
+          <label><input type="radio" name="q15.1" value="d"> d) hand out</label>
+        </div>
+      </li>
+      <li>We've ___ of milk! I'll buy some.
+        <div class="mc-options" data-correct="b" data-pts="0.5" data-explain="run out (of) = quedarse sin">
+          <label><input type="radio" name="q15.2" value="a"> a) found out</label>
+          <label><input type="radio" name="q15.2" value="b"> b) run out</label>
+          <label><input type="radio" name="q15.2" value="c"> c) carried out</label>
+          <label><input type="radio" name="q15.2" value="d"> d) handed out</label>
+        </div>
+      </li>
+      <li>She goes to the gym to ___ every morning.
+        <div class="mc-options" data-correct="c" data-pts="0.5" data-explain="work out = hacer ejercicio">
+          <label><input type="radio" name="q15.3" value="a"> a) check out</label>
+          <label><input type="radio" name="q15.3" value="b"> b) stand out</label>
+          <label><input type="radio" name="q15.3" value="c"> c) work out</label>
+          <label><input type="radio" name="q15.3" value="d"> d) point out</label>
+        </div>
+      </li>
+      <li>Let's ___ tonight! I don't want to cook.
+        <div class="mc-options" data-correct="a" data-pts="0.5" data-explain="eat out = comer fuera">
+          <label><input type="radio" name="q15.4" value="a"> a) eat out</label>
+          <label><input type="radio" name="q15.4" value="b"> b) try out</label>
+          <label><input type="radio" name="q15.4" value="c"> c) hang out</label>
+          <label><input type="radio" name="q15.4" value="d"> d) fill out</label>
+        </div>
+      </li>
+      <li>The teacher ___ the exams to the students.
+        <div class="mc-options" data-correct="b" data-pts="0.5" data-explain="hand out = repartir">
+          <label><input type="radio" name="q15.5" value="a"> a) found out</label>
+          <label><input type="radio" name="q15.5" value="b"> b) handed out</label>
+          <label><input type="radio" name="q15.5" value="c"> c) ran out</label>
+          <label><input type="radio" name="q15.5" value="d"> d) worked out</label>
+        </div>
+      </li>
+      <li>Her bright red dress really ___ in the crowd.
+        <div class="mc-options" data-correct="a" data-pts="0.5" data-explain="stand out = destacar">
+          <label><input type="radio" name="q15.6" value="a"> a) stood out</label>
+          <label><input type="radio" name="q15.6" value="b"> b) fell out</label>
+          <label><input type="radio" name="q15.6" value="c"> c) worked out</label>
+          <label><input type="radio" name="q15.6" value="d"> d) ate out</label>
+        </div>
+      </li>
+      <li>I finally ___ the truth about what happened.
+        <div class="mc-options" data-correct="b" data-pts="0.5" data-explain="find out = descubrir">
+          <label><input type="radio" name="q15.7" value="a"> a) worked out</label>
+          <label><input type="radio" name="q15.7" value="b"> b) found out</label>
+          <label><input type="radio" name="q15.7" value="c"> c) filled out</label>
+          <label><input type="radio" name="q15.7" value="d"> d) ran out</label>
+        </div>
+      </li>
+      <li>Can you ___ the mistake in this sentence?
+        <div class="mc-options" data-correct="a" data-pts="0.5" data-explain="point out = señalar">
+          <label><input type="radio" name="q15.8" value="a"> a) point out</label>
+          <label><input type="radio" name="q15.8" value="b"> b) check out</label>
+          <label><input type="radio" name="q15.8" value="c"> c) try out</label>
+          <label><input type="radio" name="q15.8" value="d"> d) run out</label>
+        </div>
+      </li>
+      <li>I love to ___ with my friends at the weekend.
+        <div class="mc-options" data-correct="a" data-pts="0.5" data-explain="hang out = pasar el rato">
+          <label><input type="radio" name="q15.9" value="a"> a) hang out</label>
+          <label><input type="radio" name="q15.9" value="b"> b) fill out</label>
+          <label><input type="radio" name="q15.9" value="c"> c) point out</label>
+          <label><input type="radio" name="q15.9" value="d"> d) hand out</label>
+        </div>
+      </li>
+      <li>The film ___ to be a huge success.
+        <div class="mc-options" data-correct="a" data-pts="0.5" data-explain="turn out = resultar ser">
+          <label><input type="radio" name="q15.10" value="a"> a) turned out</label>
+          <label><input type="radio" name="q15.10" value="b"> b) carried out</label>
+          <label><input type="radio" name="q15.10" value="c"> c) sorted out</label>
+          <label><input type="radio" name="q15.10" value="d"> d) figured out</label>
+        </div>
+      </li>
+      <li>He ___ of university last year and started his own business.
+        <div class="mc-options" data-correct="a" data-pts="0.5" data-explain="drop out = abandonar (estudios)">
+          <label><input type="radio" name="q15.11" value="a"> a) dropped out</label>
+          <label><input type="radio" name="q15.11" value="b"> b) ran out</label>
+          <label><input type="radio" name="q15.11" value="c"> c) figured out</label>
+          <label><input type="radio" name="q15.11" value="d"> d) handed out</label>
+        </div>
+      </li>
+      <li>She ___ during the long, boring lecture.
+        <div class="mc-options" data-correct="b" data-pts="0.5" data-explain="pass out = desmayarse">
+          <label><input type="radio" name="q15.12" value="a"> a) sorted out</label>
+          <label><input type="radio" name="q15.12" value="b"> b) passed out</label>
+          <label><input type="radio" name="q15.12" value="c"> c) made out</label>
+          <label><input type="radio" name="q15.12" value="d"> d) checked out</label>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Ex 16 Music instruments -->
+  <div class="ex" data-ex="16" data-ex-name="Musical instruments">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">16.</span> Musical instruments — classify each one</div>
+      <span class="ex-points">0.25 each · 3p</span>
+    </div>
+    <span class="ex-instructions">Choose the correct family for each instrument.</span>
+    <ul class="classify-list">
+      <li><span class="item-label">guitar</span><select data-ans="strings" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">piano</span><select data-ans="keyboard" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">drums</span><select data-ans="percussion" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">violin</span><select data-ans="strings" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">flute</span><select data-ans="wind" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">trumpet</span><select data-ans="wind" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">cello</span><select data-ans="strings" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">saxophone</span><select data-ans="wind" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">maracas</span><select data-ans="percussion" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">organ</span><select data-ans="keyboard" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">harp</span><select data-ans="strings" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+      <li><span class="item-label">xylophone</span><select data-ans="percussion" data-pts="0.25"><option value="">--</option><option value="strings">Strings</option><option value="wind">Wind</option><option value="keyboard">Keyboard</option><option value="percussion">Percussion</option></select></li>
+    </ul>
+  </div>
+
+  <!-- Ex 17 Internet/Books circle -->
+  <div class="ex" data-ex="17" data-ex-name="Internet & books vocab">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">17.</span> Internet & books vocabulary — Choose the correct word</div>
+      <span class="ex-points">0.5 each · 4p</span>
+    </div>
+    <ol class="q-list">
+      <li>The Egyptians wrote on ___, made from plants.
+        <div class="mc-options" data-correct="a" data-pts="0.5">
+          <label><input type="radio" name="q17.1" value="a"> a) papyrus</label>
+          <label><input type="radio" name="q17.1" value="b"> b) printing press</label>
+        </div>
+      </li>
+      <li>Be careful with that email — it might be ___!
+        <div class="mc-options" data-correct="b" data-pts="0.5">
+          <label><input type="radio" name="q17.2" value="a"> a) identity theft</label>
+          <label><input type="radio" name="q17.2" value="b"> b) phishing</label>
+        </div>
+      </li>
+      <li>Never share your ___ with anyone, not even your family.
+        <div class="mc-options" data-correct="a" data-pts="0.5">
+          <label><input type="radio" name="q17.3" value="a"> a) PIN</label>
+          <label><input type="radio" name="q17.3" value="b"> b) pop-up</label>
+        </div>
+      </li>
+      <li>Authors usually want to ___ their work to reach readers.
+        <div class="mc-options" data-correct="b" data-pts="0.5">
+          <label><input type="radio" name="q17.4" value="a"> a) browse</label>
+          <label><input type="radio" name="q17.4" value="b"> b) publish</label>
+        </div>
+      </li>
+      <li>I love to ___ through bookshops looking for new novels.
+        <div class="mc-options" data-correct="a" data-pts="0.5">
+          <label><input type="radio" name="q17.5" value="a"> a) browse</label>
+          <label><input type="radio" name="q17.5" value="b"> b) engrave</label>
+        </div>
+      </li>
+      <li>The thief committed ___ by stealing personal details online.
+        <div class="mc-options" data-correct="a" data-pts="0.5">
+          <label><input type="radio" name="q17.6" value="a"> a) identity theft</label>
+          <label><input type="radio" name="q17.6" value="b"> b) a scam</label>
+        </div>
+      </li>
+      <li>Annoying ___ kept appearing on my screen.
+        <div class="mc-options" data-correct="a" data-pts="0.5">
+          <label><input type="radio" name="q17.7" value="a"> a) pop-ups</label>
+          <label><input type="radio" name="q17.7" value="b"> b) passwords</label>
+        </div>
+      </li>
+      <li>The artisan will ___ my name on this silver bracelet.
+        <div class="mc-options" data-correct="b" data-pts="0.5">
+          <label><input type="radio" name="q17.8" value="a"> a) publish</label>
+          <label><input type="radio" name="q17.8" value="b"> b) engrave</label>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================== SECTION D -->
+<section class="section" data-section="D" data-section-name="Writing (giving advice)">
+  <div class="section-title">SECTION D — Writing: Giving Advice</div>
+  <div class="ex" data-ex="18" data-ex-name="Writing: giving advice">
+    <div class="ex-header">
+      <div class="ex-num-title"><span class="num">18.</span> Read each situation and write 3 pieces of advice</div>
+      <span class="ex-points">3p each · 6p (auto-eval)</span>
+    </div>
+    <span class="ex-instructions">Use a different structure each time (should, ought to, had better, if I were you, why don't you, you could try…). At least one MUST be in negative form. Esta sección no se autocorrige — al final se mostrarán ejemplos para que te autoevalúes.</span>
+
+    <div class="writing-situation">
+      <strong>Situation 1:</strong> Your friend Marcos is very stressed about exams. He doesn't sleep well, drinks 5 cups of coffee a day, and studies until 3 a.m. He's also stopped doing exercise.
+    </div>
+    <textarea class="writing-area" id="writing1" placeholder="Escribe aquí tus 3 consejos para Marcos..."></textarea>
+
+    <div class="writing-situation">
+      <strong>Situation 2:</strong> Your sister Ana wants to learn English but says she has no time. She watches Netflix every evening for 3+ hours and complains her English isn't improving.
+    </div>
+    <textarea class="writing-area" id="writing2" placeholder="Escribe aquí tus 3 consejos para Ana..."></textarea>
+  </div>
+</section>
+
+<div class="submit-area">
+  <button type="button" class="submit-btn" onclick="submitExam()">Ver Resultados</button>
+  <div class="submit-hint">⚠️ Asegúrate de revisar todas tus respuestas antes de enviar</div>
+</div>
+
+</form>
+
+<!-- ============================================== RESULTS -->
+<div class="results" id="results"></div>
+
+</div>
+
+<script>
+// ============================================================
+// NORMALIZATION & MATCHING
+// ============================================================
+function normalize(s) {
+  return (s || '').toString()
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .replace(/['']/g, "'")
+    .replace(/[—–\-]+/g, '—');
+}
+
+function checkAnswer(userInput, acceptedRaw) {
+  const accepted = (acceptedRaw || '').split('|').map(s => s.trim());
+  const ui = normalize(userInput);
+  // Empty user input never counts
+  if (!ui && !accepted.includes('')) return false;
+  return accepted.some(a => {
+    const an = normalize(a);
+    // For "no article" empty acceptance
+    if (an === '' && (ui === '' || ui === '—' || ui === 'ø' || ui === 'no article')) return true;
+    return an === ui;
+  });
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+function submitExam() {
+  const sections = document.querySelectorAll('section.section');
+  const sectionData = {};
+  const exerciseData = {};
+
+  let totalPts = 0, gotPts = 0;
+  let totalQ = 0, gotQ = 0;
+  let firstError = null;
+
+  sections.forEach(sec => {
+    const sName = sec.dataset.section;
+    const sFullName = sec.dataset.sectionName;
+    sectionData[sName] = { name: sFullName, total: 0, got: 0, totalQ: 0, gotQ: 0 };
+
+    sec.querySelectorAll('.ex').forEach(ex => {
+      const exNum = ex.dataset.ex;
+      const exName = ex.dataset.exName;
+      const key = exNum;
+      exerciseData[key] = { name: exName, num: exNum, section: sName, total: 0, got: 0, totalQ: 0, gotQ: 0, items: [] };
+
+      // Skip writing exercise from auto-grade
+      if (exNum === '18') {
+        exerciseData[key].isWriting = true;
+        return;
+      }
+
+      // 1. Text inputs (data-ans)
+      ex.querySelectorAll('input.fill[data-ans], select[data-ans]').forEach(el => {
+        const correctRaw = el.dataset.ans;
+        const pts = parseFloat(el.dataset.pts);
+        const explain = el.dataset.explain || '';
+        const userVal = el.value;
+        const ok = checkAnswer(userVal, correctRaw);
+
+        sectionData[sName].total += pts;
+        sectionData[sName].totalQ += 1;
+        exerciseData[key].total += pts;
+        exerciseData[key].totalQ += 1;
+        totalPts += pts;
+        totalQ += 1;
+
+        if (ok) {
+          sectionData[sName].got += pts;
+          sectionData[sName].gotQ += 1;
+          exerciseData[key].got += pts;
+          exerciseData[key].gotQ += 1;
+          gotPts += pts;
+          gotQ += 1;
+          el.classList.add('correct-answer');
+        } else {
+          el.classList.add('wrong-answer');
+          if (!firstError) firstError = el;
+        }
+
+        exerciseData[key].items.push({
+          your: userVal || '(en blanco)',
+          correct: correctRaw.split('|')[0],
+          allCorrect: correctRaw,
+          ok: ok,
+          explain: explain,
+          el: el
+        });
+      });
+
+      // 2. Multiple choice (radio groups within data-correct wrapper)
+      ex.querySelectorAll('.mc-options[data-correct]').forEach(mc => {
+        const correctRaw = mc.dataset.correct;
+        const pts = parseFloat(mc.dataset.pts);
+        const explain = mc.dataset.explain || '';
+        const radio = mc.querySelector('input[type="radio"]:checked');
+        const userVal = radio ? radio.value : '';
+        const ok = checkAnswer(userVal, correctRaw);
+
+        sectionData[sName].total += pts;
+        sectionData[sName].totalQ += 1;
+        exerciseData[key].total += pts;
+        exerciseData[key].totalQ += 1;
+        totalPts += pts;
+        totalQ += 1;
+
+        // Style options
+        mc.querySelectorAll('label').forEach(lbl => {
+          const v = lbl.querySelector('input').value;
+          if (v === correctRaw) lbl.classList.add('is-correct');
+          if (v === userVal && userVal !== correctRaw) lbl.classList.add('is-wrong');
+        });
+
+        if (ok) {
+          sectionData[sName].got += pts;
+          sectionData[sName].gotQ += 1;
+          exerciseData[key].got += pts;
+          exerciseData[key].gotQ += 1;
+          gotPts += pts;
+          gotQ += 1;
+        }
+
+        const userLabel = userVal ? userVal + ')' : '(en blanco)';
+        const correctLabel = correctRaw + ')';
+        exerciseData[key].items.push({
+          your: userLabel,
+          correct: correctLabel,
+          allCorrect: correctLabel,
+          ok: ok,
+          explain: explain
+        });
+      });
+    });
+  });
+
+  // Disable inputs after submit
+  document.querySelectorAll('input.fill, select[data-ans], input[type="radio"]').forEach(el => {
+    el.disabled = true;
+  });
+  document.querySelector('.submit-area').style.display = 'none';
+
+  // Update header score
+  const pct = totalPts > 0 ? Math.round((gotPts / totalPts) * 100) : 0;
+  document.getElementById('scoreBox').textContent = 'SCORE: ' + pct + ' / 100';
+
+  renderResults({ pct, gotPts, totalPts, gotQ, totalQ, sectionData, exerciseData });
+}
+
+// ============================================================
+// RENDER RESULTS
+// ============================================================
+function renderResults(data) {
+  const { pct, gotPts, totalPts, gotQ, totalQ, sectionData, exerciseData } = data;
+
+  // Verdict
+  let verdict, sub, emoji;
+  if (pct >= 90) { verdict = '¡SOBRESALIENTE!'; sub = 'Dominas el temario. ¡Suerte en el examen!'; emoji = '🏆'; }
+  else if (pct >= 70) { verdict = '¡NOTABLE!'; sub = 'Vas muy bien. Repasa los fallos y bórdalo.'; emoji = '🎯'; }
+  else if (pct >= 50) { verdict = 'APROBADO'; sub = 'Tienes una base, pero te falta práctica. ¡A repasar!'; emoji = '📚'; }
+  else { verdict = 'A SEGUIR ESTUDIANDO'; sub = 'No te desanimes. Repasa el resumen y vuelve a intentarlo.'; emoji = '💪'; }
+
+  // Identify weak point (lowest % exercise with at least 3 questions, excluding writing)
+  let weakest = null, strongest = null;
+  Object.values(exerciseData).forEach(ex => {
+    if (ex.isWriting || ex.totalQ < 3) return;
+    const exPct = (ex.got / ex.total) * 100;
+    if (!weakest || exPct < weakest.pct) weakest = { ex, pct: exPct };
+    if (!strongest || exPct > strongest.pct) strongest = { ex, pct: exPct };
+  });
+
+  let weakRecommend = '';
+  if (weakest) {
+    const exNum = weakest.ex.num;
+    const recos = {
+      '1': 'Repasa Past Simple (yesterday/ago/last). Practica con el juego "Tense Master" del arcade.',
+      '2': 'Just/already/yet: just-already entre aux+part, yet al final en negativas/preguntas.',
+      '3': 'Present Perfect Continuous: have/has + been + V-ing. Para acciones que duran o causa visible.',
+      '4': 'Past Simple vs Present Perfect: si hay fecha concreta → PS, si hay conexión presente → PP.',
+      '5': 'Verbos irregulares: pásate los 30 más usados todos los días, 5 minutos.',
+      '6': 'For/Since: FOR + duración (3 years), SINCE + punto en el tiempo (2020).',
+      '7': 'Articles: cuidado con países (USA con the), comidas (sin artículo) e instrumentos (con the).',
+      '8': 'Comparativos: cortos -er/-est, largos more/most. Los irregulares (good/bad) los tienes que memorizar.',
+      '9': 'Pronombres indefinidos: some- afirm, any- neg/preg, no- (verbo afirm), every- todos.',
+      '10': 'All/Some/None/Any of them: cuantificadores, mismo patrón que los pronombres.',
+      '11': 'Modales de consejo: ¡cuidado con HAD BETTER NOT (no "had not better")!',
+      '12': 'School subjects: PE = Physical Education, RE = Religious Education, ICT = informática.',
+      '13': 'Verbos de pensamiento: cada uno tiene un matiz. Wonder = preguntarse, assume = dar por hecho.',
+      '14': 'Collocations: NO traduzcas literalmente. Make a decision (no take), do homework (no make).',
+      '15': 'Phrasal verbs OUT: practica con el juego "Phrasal Verbs OUT" del arcade.',
+      '16': 'Instrumentos: aprende por familias (cuerda/viento/teclado/percusión).',
+      '17': 'Vocabulario internet/libros: PIN, phishing, identity theft, papyrus, engrave...'
+    };
+    weakRecommend = recos[exNum] || 'Repasa la teoría y vuelve a intentarlo.';
+  }
+
+  let html = `
+    <div class="score-display">
+      <div class="big-score-label">${emoji} Tu nota</div>
+      <div class="big-score">${pct}<span style="font-size: 28px; opacity: 0.7;"> / 100</span></div>
+      <div class="verdict">${verdict}</div>
+      <div class="sub">${sub}</div>
+      <div class="sub" style="margin-top: 8px; font-family: 'Courier New', monospace;">
+        ${gotQ} aciertos de ${totalQ} preguntas auto-corregibles · ${gotPts.toFixed(2)} / ${totalPts.toFixed(2)} pts
+      </div>
+    </div>
+  `;
+
+  // Section breakdown
+  html += `<div class="breakdown"><h3>📊 Desglose por sección</h3>`;
+  Object.values(sectionData).filter(s => s.total > 0).forEach(s => {
+    const sPct = Math.round((s.got / s.total) * 100);
+    const cls = sPct >= 75 ? 'high' : sPct >= 50 ? 'med' : 'low';
+    html += `
+      <div class="section-row">
+        <div class="label">${s.name}</div>
+        <div class="bar-track"><div class="bar-fill ${cls}" style="width: ${sPct}%"></div></div>
+        <div class="pct">${s.got.toFixed(1)}/${s.total.toFixed(1)} (${sPct}%)</div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+
+  // Strong point
+  if (strongest && strongest.pct >= 80) {
+    html += `
+      <div class="strong-card">
+        <h3>💪 Tu punto fuerte</h3>
+        <div class="topic">Ej. ${strongest.ex.num} — ${strongest.ex.name} (${Math.round(strongest.pct)}%)</div>
+      </div>
+    `;
+  }
+
+  // Weak point
+  if (weakest && weakest.pct < 100) {
+    html += `
+      <div class="weak-card">
+        <h3><span class="ico">⚠️</span> Tu punto débil</h3>
+        <div class="topic">Ej. ${weakest.ex.num} — ${weakest.ex.name} (${Math.round(weakest.pct)}%)</div>
+        <div class="recommendation">📌 ${weakRecommend}</div>
+      </div>
+    `;
+  }
+
+  // Detailed corrections
+  html += `<div class="corrections"><h3>📋 Corrección detallada — solo lo que has fallado</h3>`;
+  let anyMistakes = false;
+  Object.values(exerciseData).forEach(ex => {
+    if (ex.isWriting) return;
+    const wrongs = ex.items.filter(it => !it.ok);
+    if (wrongs.length === 0) return;
+    anyMistakes = true;
+    html += `<div class="correction-block"><div class="ex-name">Ex. ${ex.num} · ${ex.name} (${ex.gotQ}/${ex.totalQ} aciertos)</div>`;
+    wrongs.forEach((it, idx) => {
+      html += `
+        <div class="correction-item fail">
+          <span class="ic">✗</span>
+          <div class="body">
+            <span class="your">Tu respuesta: "${escapeHtml(it.your)}"</span> → <span class="their">Correcta: "${escapeHtml(it.correct)}"</span>
+            ${it.explain ? `<span class="explain">💡 ${escapeHtml(it.explain)}</span>` : ''}
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  if (!anyMistakes) {
+    html += `<div style="text-align: center; padding: 20px; color: #2e7d32; font-weight: 700;">🎉 ¡Sin fallos! Has acertado todo lo auto-corregible.</div>`;
+  }
+  html += `</div>`;
+
+  // Writing models
+  html += `
+    <div class="corrections">
+      <h3>✍️ Writing — Modelos de respuesta para autoevaluarte (Ej. 18, 6 puntos)</h3>
+      <div class="writing-model">
+        <h5>Situation 1 — Marcos (estresado por exámenes)</h5>
+        <ul>
+          <li>You <strong>should</strong> drink less coffee — too much caffeine ruins your sleep.</li>
+          <li>If I were you, I <strong>would</strong> stop studying after midnight.</li>
+          <li>You <strong>had better not</strong> skip exercise — it actually reduces stress.</li>
+          <li><strong>Why don't you</strong> try going to bed at 11 p.m. for a week?</li>
+          <li>You <strong>ought to</strong> talk to a teacher if you feel overwhelmed.</li>
+          <li><strong>You could try</strong> meditation or deep breathing.</li>
+        </ul>
+      </div>
+      <div class="writing-model">
+        <h5>Situation 2 — Ana (no time for English)</h5>
+        <ul>
+          <li><strong>Have you tried</strong> watching Netflix with English subtitles?</li>
+          <li>If I were you, I <strong>would</strong> use phone time for Duolingo instead.</li>
+          <li>You <strong>shouldn't</strong> say you have no time — you have hours every evening!</li>
+          <li><strong>You could try</strong> listening to English podcasts.</li>
+          <li>You <strong>had better</strong> start now if you want to improve before summer.</li>
+          <li><strong>Why don't you</strong> set a goal of just 20 minutes a day?</li>
+        </ul>
+      </div>
+      <div class="writing-self-rate">
+        <strong>📝 Autoevalúa tu writing:</strong> mira los modelos y compara con lo que escribiste. Date 0–6 puntos según:
+        <ul style="margin-left: 18px; margin-top: 6px;">
+          <li>¿Has dado 3 consejos por situación? (2p)</li>
+          <li>¿Has variado las estructuras (no solo "you should")? (2p)</li>
+          <li>¿Tienes al menos uno en negativa? (1p)</li>
+          <li>¿Gramática correcta del modal? (1p)</li>
+        </ul>
+        <p style="margin-top: 6px; font-size: 12px; color: #666;">Suma esos puntos a tu nota auto-corregida para tu nota final real.</p>
+      </div>
+    </div>
+  `;
+
+  // Actions
+  html += `
+    <div class="results-actions">
+      <button class="btn btn-primary" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ Volver arriba</button>
+      <button class="btn btn-secondary" onclick="location.reload()">🔄 Hacer otra vez</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir resultados</button>
+    </div>
+  `;
+
+  const r = document.getElementById('results');
+  r.innerHTML = html;
+  r.classList.add('show');
+  // Scroll to results
+  setTimeout(() => r.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Style answers in select dropdowns after submit
+document.addEventListener('change', e => {
+  if (e.target.matches('select[data-ans]')) {
+    // Live styling could go here, but we wait for submit
+  }
+});
+</script>
+</body>
+</html>
